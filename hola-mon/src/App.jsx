@@ -13,8 +13,8 @@ function App() {
   //estats
   const [comptador, setComptador] = useState(0);
   const [fosc, setFosc]= useState(false);
-  const {tasques, marcaCompletades,netejaFetes} = useTasques();
-  const { missatgeTasques, pendents, fetes } = useFiltreTasques()
+  const {tasques, marcaCompletades,netejaFetes,reiniciaTasques} = useTasques();
+  const { missatgeTasques, pendents, fetes, totes } = useFiltreTasques()
   
   //funcions comptador
   function duplica(){
@@ -70,9 +70,10 @@ function App() {
         </div>
         <FiltreTasques />
         <LlistaTasques />
-        <div className='flex gap-2'>
+        <div className='flex flex-col gap-2'>
           <Boto variant='primari' disabled={pendents === 0} aria-label="Marca totes com a completades" onClick={marcaCompletades}>Marca totes com a fetes</Boto>
           <Boto variant="perill" disabled={fetes === 0} aria-label="Elimina tasques completades" onClick={netejaFetes}>Elimina completades</Boto>
+          <Boto variant="perill" disabled={tasques.length === 0} aria-label="Elimina tasques completades" onClick={reiniciaTasques}>Buida la llista</Boto>
         </div>
         
       </Targeta>

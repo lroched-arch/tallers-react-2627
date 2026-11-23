@@ -713,25 +713,25 @@ Aquests reptes són ampliacions. La solució base no els inclou.
 
 Marca cada criteri quan el compleixis:
 
-- [ ] Has continuat dins del projecte `hola-mon`; no n'has creat un de nou.
-- [ ] `TasquesProvider` llegeix les tasques de `hola-mon.tasques`.
-- [ ] La lectura es fa amb un inicialitzador mandrós: `useState(llegeixTasques)`.
-- [ ] Sé distingir la lectura inicial (`useState`) de l'escriptura (`useEffect`).
-- [ ] Les tasques es desen amb `JSON.stringify()` dins d'un `useEffect` amb dependència `[tasques]`.
-- [ ] Entenc per què l'efecte no s'executa en canviar el comptador o el filtre.
-- [ ] Les tasques sobreviuen a una recàrrega.
-- [ ] `FiltreTasquesProvider` llegeix el filtre de `hola-mon.filtre`.
-- [ ] El filtre només accepta `totes`, `pendents` i `fetes`.
-- [ ] El filtre sobreviu a una recàrrega.
-- [ ] `useLocalStorage` existeix a `src/hooks/`.
-- [ ] Els dos providers utilitzen `useLocalStorage`.
-- [ ] La lectura i l'escriptura capturen errors amb `try/catch`.
-- [ ] Les tasques guardades es validen (id string, text string, feta boolean).
-- [ ] `tasquesFiltrades`, `pendents`, `fetes` i `missatgeBuit` **no** es persisteixen.
-- [ ] El comptador de la part superior continua sense persistència.
-- [ ] `App`, `FiltreTasques` i `LlistaTasques` no toquen `localStorage` directament.
-- [ ] La consola no mostra errors ni avisos de `key`.
-- [ ] Tailwind continua funcionant.
+- [x] Has continuat dins del projecte `hola-mon`; no n'has creat un de nou.
+- [x] `TasquesProvider` llegeix les tasques de `hola-mon.tasques`.
+- [x] La lectura es fa amb un inicialitzador mandrós: `useState(llegeixTasques)`.
+- [x] Sé distingir la lectura inicial (`useState`) de l'escriptura (`useEffect`).
+- [x] Les tasques es desen amb `JSON.stringify()` dins d'un `useEffect` amb dependència `[tasques]`.
+- [x] Entenc per què l'efecte no s'executa en canviar el comptador o el filtre.
+- [x] Les tasques sobreviuen a una recàrrega.
+- [x] `FiltreTasquesProvider` llegeix el filtre de `hola-mon.filtre`.
+- [x] El filtre només accepta `totes`, `pendents` i `fetes`.
+- [x] El filtre sobreviu a una recàrrega.
+- [x] `useLocalStorage` existeix a `src/hooks/`.
+- [x] Els dos providers utilitzen `useLocalStorage`.
+- [x] La lectura i l'escriptura capturen errors amb `try/catch`.
+- [x] Les tasques guardades es validen (id string, text string, feta boolean).
+- [x] `tasquesFiltrades`, `pendents`, `fetes` i `missatgeBuit` **no** es persisteixen.
+- [x] El comptador de la part superior continua sense persistència.
+- [x] `App`, `FiltreTasques` i `LlistaTasques` no toquen `localStorage` directament.
+- [x] La consola no mostra errors ni avisos de `key`.
+- [x] Tailwind continua funcionant.
 
 **Comprovacions per al treball posterior:** el JSON corrupte no trenca l'aplicació i un filtre invàlid torna a `totes`.
 

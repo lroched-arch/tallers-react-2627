@@ -1,13 +1,21 @@
-import { useState } from "react";
 import { useTasques } from "./TasquesContext";
 import { FiltreTasquesContext } from "./FiltreTasquesContext";
+import { useLocalStorage } from '../hooks/useLocalStorage.js'
+
+const CLAU_FILTRE = 'hola-mon.filtre';
+const FILTRES_VALIDS = ['totes', 'pendents', 'fetes'];
+
+
+function esFiltreValid(valor) {
+  return FILTRES_VALIDS.includes(valor)
+}
+
 
 function FiltreTasquesProvider({children}){
-    const { tasques } = useTasques();
-    const [filtre, setFiltre]=useState('totes');
+  const { tasques } = useTasques();
+  const [filtre, setFiltre] = useLocalStorage( CLAU_FILTRE,'totes', esFiltreValid)
 
-    
-    // comptador tasques i missatgeTasques
+     // comptador tasques i missatgeTasques
   let totalTasques=tasques.length;
   let missatgeTasques="";
   if(totalTasques==1){
