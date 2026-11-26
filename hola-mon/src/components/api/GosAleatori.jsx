@@ -1,0 +1,59 @@
+import { useState, useEffect } from "react";
+import {obteGosAleatori} from "../../api/gossos";
+import Boto from '../Boto.jsx'
+
+
+function GosAleatori(){
+    const [gos, setGos] = useState('')
+    const [carregant, setCarregant] = useState(true)
+    const [error, setError] = useState('')
+    const [recarregar, setRecarregar] = useState(0)
+
+    useEffect(() => {
+        const controlador = new AbortController()
+
+        async function carrega() {
+            setCarregant(true)
+            setError('')
+            try{
+              const url = await obteGosAleatori()
+                setGos(url)
+                
+            } catch (err){
+                setError("No s'ha pogut carregar el gos.")
+            } finally {
+                setCarregant(false)
+            }
+                
+        }
+
+        carrega()
+
+         return () => controlador.abort()
+    }, [recarregar])
+
+    return (
+        <div className='flex flex-col items-center gap-4'>
+    {carregant && <p>Carregant...</p>}
+
+    {error && <p className='text-red-700'>{error}</p>}
+
+    {!carregant && !error && (
+      <img
+        src={gos}
+        alt="Foto aleatòria d'un gos"
+        className='w-64 h-64 object-cover rounded-xl'
+      />
+    )}
+
+    <Boto
+      onClick={() => setRecarregar((anterior) => anterior + 1)}
+      disabled={carregant}
+    >
+      Un altre gos
+    </Boto>
+  </div>
+    )
+}
+
+export default GosAleatori;

@@ -20,6 +20,7 @@ function Layout() {
             <NavLink className={classeEnllac} to="/" end>Inici</NavLink>
             <NavLink className={classeEnllac} to="/tasques">Tasques</NavLink>
             <NavLink className={classeEnllac} to="/sobre-mi">About</NavLink>
+            <NavLink className={classeEnllac} to="/descobreix">Descobreix</NavLink>
           </nav>
           <div className='sm:absolute sm:top-8 sm:right-4'>
               <button onClick={enfosquir} className={`p-4 bg-white border border-fuchsia-900 rounded-full dark:bg-fuchsia-800 dark:text-white transition w-30 duration-200 `}>Llum/Fosc</button>

@@ -5,6 +5,7 @@ import PaginaSobre from './pages/PaginaSobre.jsx'
 import Layout from './components/Layout.jsx'
 import PaginaNoTrobada from './pages/PaginaNoTrobada.jsx'
 import PaginaTasca from './pages/PaginaTasca.jsx'
+import PaginaDescobreix from './pages/PaginaDescobreix.jsx'
 
 function App() {
 
@@ -15,6 +16,7 @@ function App() {
           <Route path="tasques" element={<PaginaTasques />} />
           <Route path="sobre-mi" element={<PaginaSobre />} />
           <Route path="tasques/:id" element={<PaginaTasca />} />
+          <Route path="descobreix" element={<PaginaDescobreix />} />
           <Route path="*" element={<PaginaNoTrobada />} />
         </Route>
       </Routes>
