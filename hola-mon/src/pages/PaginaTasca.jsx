@@ -1,0 +1,57 @@
+import { useTasques } from '../context/TasquesContext.js';
+import Targeta from '../components/Targeta.jsx';
+import { Link, useNavigate, useParams } from 'react-router';
+import Boto from '../components/Boto.jsx';
+
+function PaginaTasca(){
+    const { id } = useParams()
+    const navigate = useNavigate()
+    const { tasques, toggleTasca, eliminaTasca } = useTasques()
+
+    const tasca = tasques.find((candidata) => candidata.id === id)
+
+    if (!tasca) {
+        return (
+        <Targeta titol="Tasca no trobada">
+            <p>No existeix cap tasca amb aquest identificador.</p>
+            <Link to="/tasques">Torna a les tasques</Link>
+        </Targeta>
+        )
+    }
+
+    function elimina() {
+        eliminaTasca(tasca.id)
+        navigate('/tasques', { replace: true })
+    }
+
+    return (
+        <div className='flex flex-col items-center gap-6'>
+            <div className='flex flex-col items-center gap-4 bg-white border border-fuchsia-800 rounded-2xl shadow-2xl shadow-fuchsia-950 p-8 max-w-xl text-center dark:bg-fuchsia-200'>
+                <h2 className={`text-3xl font-extrabold text-fuchsia-950 ${tasca.feta ? 'line-through text-slate-400' : ''}`}>
+                {tasca.text}</h2>
+
+                <p className={`px-3 py-1 rounded-full text-sm font-bold ${tasca.feta ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}`}>
+                Estat: {tasca.feta ? 'Feta' : 'Pendent'}</p>
+
+                <div className='flex gap-2'>
+                <Boto variant="secundari" onClick={() => toggleTasca(tasca.id)}>
+                    {tasca.feta ? 'Marca com a pendent' : 'Marca com a feta'}
+                </Boto>
+                <Boto variant="perill" onClick={elimina}>
+                    Elimina
+                </Boto>
+                </div>
+            </div>
+
+            <Link
+                className='px-4 py-2 rounded-full bg-fuchsia-200 text-fuchsia-950 font-bold border border-fuchsia-900 hover:bg-fuchsia-300 transition-colors focus-visible:ring-2'
+                to="/tasques"
+            >
+                Torna a les tasques
+            </Link>
+        </div>
+    )
+}
+
+export default PaginaTasca
+

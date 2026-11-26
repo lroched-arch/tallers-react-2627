@@ -3,12 +3,14 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx';
 import Proveidors from './context/Proveidors.jsx';
+import {BrowserRouter} from 'react-router';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Proveidors>
-      <App />
-    </Proveidors>
-       
+    <BrowserRouter>
+      <Proveidors>
+        <App />
+      </Proveidors>
+    </BrowserRouter>
   </StrictMode>,
 )

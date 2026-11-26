@@ -984,28 +984,28 @@ Fes aquestes comprovacions després de completar el flux principal de detall i n
 
 Marca cada criteri quan el compleixis:
 
-- [ ] Has continuat dins del projecte `hola-mon`; no n'has creat un de nou.
-- [ ] `react-router@8.5.0` és a `package.json`.
-- [ ] `main.jsx` embolcalla l'aplicació amb un sol `BrowserRouter`.
-- [ ] `TasquesProvider` i `FiltreTasquesProvider` estan per sobre de `Routes`.
-- [ ] La ruta `/` mostra `PaginaInici`.
-- [ ] La ruta `/tasques` mostra `PaginaTasques`.
-- [ ] La ruta `/tasques/:id` mostra `PaginaTasca`.
-- [ ] Una ruta desconeguda mostra `PaginaNoTrobada` amb `path="*"`.
-- [ ] La navegació interna fa servir `Link` o `NavLink`, no `<a href>`.
-- [ ] `Layout` conté `<Outlet />` i les pàgines filles s'hi renderitzen.
-- [ ] `NavLink` marca la pàgina activa i `/` té `end`.
-- [ ] `useParams()` llegeix l'`id` i la tasca es busca pel seu `id`.
-- [ ] (Treball posterior) Un `id` inexistent mostra «Tasca no trobada», no una pantalla blanca.
-- [ ] `useNavigate()` torna a `/tasques` després d'eliminar.
-- [ ] El detall i la llista comparteixen l'estat del `TasquesProvider`.
-- [ ] Les tasques i el filtre sobreviuen a la navegació. (La recàrrega directa és treball posterior.)
-- [ ] El comptador és estat local de `PaginaInici` i s'ha explicat per què es reinicia.
-- [ ] (Treball posterior) Recarregar directament `/tasques` o `/tasques/:id` funciona en desenvolupament.
-- [ ] Saps què cal configurar en un servidor estàtic per publicar `BrowserRouter`.
-- [ ] No hi ha errors de router ni avisos de `key` a la consola.
-- [ ] Tailwind continua funcionant i el focus és visible.
-- [ ] No has posat la solució dins dels enunciats de les activitats.
+- [x] Has continuat dins del projecte `hola-mon`; no n'has creat un de nou.
+- [x] `react-router@8.5.0` és a `package.json`.
+- [x] `main.jsx` embolcalla l'aplicació amb un sol `BrowserRouter`.
+- [x] `TasquesProvider` i `FiltreTasquesProvider` estan per sobre de `Routes`.
+- [x] La ruta `/` mostra `PaginaInici`.
+- [x] La ruta `/tasques` mostra `PaginaTasques`.
+- [x] La ruta `/tasques/:id` mostra `PaginaTasca`.
+- [x] Una ruta desconeguda mostra `PaginaNoTrobada` amb `path="*"`.
+- [x] La navegació interna fa servir `Link` o `NavLink`, no `<a href>`.
+- [x] `Layout` conté `<Outlet />` i les pàgines filles s'hi renderitzen.
+- [x] `NavLink` marca la pàgina activa i `/` té `end`.
+- [x] `useParams()` llegeix l'`id` i la tasca es busca pel seu `id`.
+- [x] (Treball posterior) Un `id` inexistent mostra «Tasca no trobada», no una pantalla blanca.
+- [x] `useNavigate()` torna a `/tasques` després d'eliminar.
+- [x] El detall i la llista comparteixen l'estat del `TasquesProvider`.
+- [x] Les tasques i el filtre sobreviuen a la navegació. (La recàrrega directa és treball posterior.)
+- [x] El comptador és estat local de `PaginaInici` i s'ha explicat per què es reinicia.
+- [x] (Treball posterior) Recarregar directament `/tasques` o `/tasques/:id` funciona en desenvolupament.
+- [x] Saps què cal configurar en un servidor estàtic per publicar `BrowserRouter`.
+- [x] No hi ha errors de router ni avisos de `key` a la consola.
+- [x] Tailwind continua funcionant i el focus és visible.
+- [x] No has posat la solució dins dels enunciats de les activitats.
 
 La comprovació d'IDs invàlids, les recàrregues directes i la revisió visual/focus es completen com a treball posterior.
 
