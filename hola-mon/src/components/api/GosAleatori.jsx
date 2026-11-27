@@ -38,26 +38,23 @@ function GosAleatori(){
 
     return (
         <div className='flex flex-col items-center gap-4'>
-    {carregant && <p>Carregant...</p>}
+          {carregant && <p>Carregant...</p>}
 
-    {error && <p className='text-red-700'>{error}</p>}
+          {error && <p className='text-red-700'>{error}</p>}
 
-    {!carregant && !error && (
-      <img
-        src={gos}
-        alt="Foto aleatòria d'un gos"
-        className='w-64 h-64 object-cover rounded-xl'
-      />
-      
-    )}
-    <p>Raça: {pos}</p>
-    <Boto
-      onClick={() => setRecarregar((anterior) => anterior + 1)}
-      disabled={carregant}
-    >
-      Un altre gos
-    </Boto>
-  </div>
+          {!carregant && !error && (
+            <img
+              src={gos}
+              alt="Foto aleatòria d'un gos"
+              className='w-64 h-64 object-cover rounded-xl'
+            />
+            
+          )}
+        <p>Raça: {pos}</p>
+        <Boto onClick={() => setRecarregar((anterior) => anterior + 1)} disabled={carregant}>
+          Un altre gos
+        </Boto>
+      </div>
     )
 }
 
