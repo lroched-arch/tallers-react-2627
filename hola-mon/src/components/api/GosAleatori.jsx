@@ -32,6 +32,10 @@ function GosAleatori(){
          return () => controlador.abort()
     }, [recarregar])
 
+    const raca= gos.split('/')
+    const pos=raca[4]
+
+
     return (
         <div className='flex flex-col items-center gap-4'>
     {carregant && <p>Carregant...</p>}
@@ -44,8 +48,9 @@ function GosAleatori(){
         alt="Foto aleatòria d'un gos"
         className='w-64 h-64 object-cover rounded-xl'
       />
+      
     )}
-
+    <p>Raça: {pos}</p>
     <Boto
       onClick={() => setRecarregar((anterior) => anterior + 1)}
       disabled={carregant}
