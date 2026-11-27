@@ -13,8 +13,8 @@ function Layout() {
         setFosc (!fosc)
     }
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className='relative bg-fuchsia-300 p-4 flex flex-col items-center gap-4'>
+    <div className={`min-h-screen flex flex-col ${fosc ? 'dark' : ''}`}>
+      <header className='relative bg-fuchsia-300 p-4 flex flex-col items-center gap-4 '>
           <h1 className='text-5xl text-center font-extrabold'>Hola món!</h1>
           <nav  aria-label="Navegació principal" className='flex justify-center  items-center gap-8'>
             <NavLink className={classeEnllac} to="/" end>Inici</NavLink>
@@ -30,7 +30,7 @@ function Layout() {
           
         </header>
 
-      <main className='flex-1 flex flex-col justify-center items-center p-4'>
+      <main className={`flex-1 flex flex-col justify-center items-center p-4 dark:bg-fuchsia-900 `}>
         <Outlet />
       </main>
 
