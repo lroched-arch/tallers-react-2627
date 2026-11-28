@@ -1029,20 +1029,20 @@ Afegeix un selector per filtrar els personatges per estat (`Alive`, `Dead`, `Unk
 
 Marca cada criteri quan el compleixis:
 
-- [ ] Has continuat dins del projecte `hola-mon`; no n'has creat un de nou.
-- [ ] La ruta `/descobreix` existeix i apareix al menú.
-- [ ] Les dues APIs de les activitats 1 i 2 es carreguen correctament.
-- [ ] Cada component té estat de càrrega, error i dades.
-- [ ] Es comprova `resposta.ok` abans de llegir el JSON.
-- [ ] Es fa `await` a `resposta.json()`.
-- [ ] Els components mostren un error útil si l'API falla.
-- [ ] Les llistes es renderitzen amb `map` i tenen `key` estable.
-- [ ] La petició de `GosAleatori` es cancel·la en desmuntar el component.
-- [ ] No hi ha bucles infinits ni errors d'actualització després de desmuntar.
-- [ ] No hi ha claus ni secrets al codi.
-- [ ] `npm run build` funciona.
-- [ ] Les rutes `/`, `/tasques`, `/descobreix` i el 404 funcionen en preview.
-- [ ] Les tasques i el filtre continuen funcionant com abans.
+- [x] Has continuat dins del projecte `hola-mon`; no n'has creat un de nou.
+- [x] La ruta `/descobreix` existeix i apareix al menú.
+- [x] Les dues APIs de les activitats 1 i 2 es carreguen correctament.
+- [x] Cada component té estat de càrrega, error i dades.
+- [x] Es comprova `resposta.ok` abans de llegir el JSON.
+- [x] Es fa `await` a `resposta.json()`.
+- [x] Els components mostren un error útil si l'API falla.
+- [x] Les llistes es renderitzen amb `map` i tenen `key` estable.
+- [x] La petició de `GosAleatori` es cancel·la en desmuntar el component.
+- [x] No hi ha bucles infinits ni errors d'actualització després de desmuntar.
+- [x] No hi ha claus ni secrets al codi.
+- [x] `npm run build` funciona.
+- [x] Les rutes `/`, `/tasques`, `/descobreix` i el 404 funcionen en preview.
+- [x] Les tasques i el filtre continuen funcionant com abans.
 
 **Comprovacions del treball posterior opcional:** l'API de Rick and Morty, els camps niuats i el reintent/cancel·lació de les peticions de personatges.
 

@@ -16,21 +16,20 @@ function GosAleatori(){
             setCarregant(true)
             setError('')
             try{
-              const url = await obteGosAleatori()
+              const url = await obteGosAleatori(controlador.signal)
                 setGos(url)
                 
             } catch (err){
+                if (err.name === 'AbortError') return
                 setError("No s'ha pogut carregar el gos.")
             } finally {
+              if(controlador.signal.aborted===false)
                 setCarregant(false)
             }
-                
         }
-
         carrega()
-
          return () => controlador.abort()
-    }, [recarregar])
+      }, [recarregar])
 
     const raca= gos.split('/')
     const pos=raca[4]
