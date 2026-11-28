@@ -5,11 +5,11 @@ import { useTasques } from '../context/TasquesContext';
 
 
 function FormulariTasca(){
-    const {afegeixTasca}=useTasques()
+    const {afegeixTasca, enviant}=useTasques()
     const [text, setText]=useState("");
     const [error, setError] = useState('');
-
-    function envia(e){
+    
+    async function envia(e){
         e.preventDefault()
 
         const net = text.trim()
@@ -17,10 +17,12 @@ function FormulariTasca(){
             setError("Escriu una tasca abans d'afegir-la.")
             return
         }
+        const ok = await afegeixTasca(net)
 
-        afegeixTasca(net)
-        setText('')
-        setError('')
+        if (ok) {                            //  solo si ha funcionado
+            setText('')
+            setError('')
+            }
            
     }
 
@@ -52,7 +54,7 @@ function FormulariTasca(){
                     aria-describedby="error-tasca"
                     aria-invalid={error ? 'true' : 'false'}/>
                 
-                    <Boto type="submit">Afegir</Boto>
+                    <Boto type="submit" disabled={enviant}>Afegir</Boto>
                 </div>
                 
                 <p className='text-center text-slate-500'>{text.length}/80</p>

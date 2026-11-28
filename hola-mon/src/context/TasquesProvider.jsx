@@ -1,57 +1,69 @@
 import { useState, useEffect } from "react";
 import { TasquesContext } from "./TasquesContext";
-import { useLocalStorage } from "../hooks/useLocalStorage";
-
-const CLAU_TASQUES='hola-mon.tasques.v1'
-const TASQUES_INICIALS=[];
-
-function esTascaValida(tasca) {
-  return (
-    tasca !== null &&
-    typeof tasca === 'object' &&
-    typeof tasca.id === 'string' &&
-    typeof tasca.text === 'string' &&
-    typeof tasca.feta === 'boolean'
-  )
-}
-
-function esLlistaDeTasques(valor) {
-  return Array.isArray(valor) && valor.every(esTascaValida)
-}
-
-function llegeixTasques(){
-  const guardades=localStorage.getItem(CLAU_TASQUES);
-
-  if (!guardades){
-    return []
-  }
-  const dades = JSON.parse(guardades)
-  return Array.isArray(dades) ? dades : []
-}
-
+import { obteTasques, creaTasca, eliminaTasca as eliminaTascaApi } from "../api/tasques";
 
 function TasquesProvider({ children }) {
-  const [tasques, setTasques] = useLocalStorage(
-  CLAU_TASQUES, TASQUES_INICIALS, esLlistaDeTasques)
+  const [tasques, setTasques] = useState([])
+  const [carregant, setCarregant] = useState(true)
+  const [error, setError] = useState('')
+  const [recarregar, setRecarregar] = useState(0)
+  const [enviant, setEnviant]=useState(false)
+  const [errorAccio, setErrorAccio]=useState('')
+
+  
 
   useEffect(() => {
-  localStorage.setItem(CLAU_TASQUES, JSON.stringify(tasques))
-  }, 
-  [tasques])
+      const controlador = new AbortController()
+
+      async function carrega() {
+        setCarregant(true)
+        setError('')
+
+        try {
+          setTasques(await obteTasques(controlador.signal))
+        } catch (err) {
+          if (err.name === 'AbortError') return              // 1. ¿cancelada? → no hagas nada
+
+          if (err.name === 'TypeError') {                    // 2. ¿sin conexión? → mensaje claro
+            setError("No s'ha pogut connectar amb l'API. Comprova que npm run api estigui en marxa.")
+          } else {                                           // 3. ¿otro error? → su mensaje
+            setError(err.message)
+          }
+        } finally {
+            if (!controlador.signal.aborted) {
+              setCarregant(false)
+          }
+        }
+      }
+
+      carrega()
+
+      return () => controlador.abort()
+    }, [recarregar])
 
   function reiniciaTasques(){
     
     setTasques([])
   }
 
-  function afegeixTasca(text) {
-    const novaTasca = {
-      id: crypto.randomUUID(),
-      text,
-      feta: false,
-    }
+  async function afegeixTasca(text) {
+    setEnviant(true)
+    setErrorAccio('')
 
-    setTasques((anteriors) => [...anteriors, novaTasca])
+    try {
+      const novaTasca = await creaTasca(text)
+      setTasques((anteriors) => [...anteriors, novaTasca])
+      return true
+    } catch (err) {
+      setErrorAccio(err.message)
+      return false
+    } finally {
+      setEnviant(false)
+    }
+  }
+
+  function recarregaTasques() {
+    setRecarregar((anterior) => anterior + 1)   
   }
 
   function toggleTasca(id) {
@@ -62,8 +74,20 @@ function TasquesProvider({ children }) {
     )
   }
 
-  function eliminaTasca(id) {
-    setTasques((anteriors) => anteriors.filter((tasca) => tasca.id !== id))
+  async function eliminaTasca(id) {
+    setEnviant(true)
+    setErrorAccio('')
+
+    try {
+      await eliminaTascaApi(id)        // 📬 ← ESTO es lo que falta: borrarla del servidor
+      setTasques((anteriors) => anteriors.filter((tasca) => tasca.id !== id))
+      return true
+    } catch (err) {
+      setErrorAccio(err.message)
+      return false
+    } finally {
+      setEnviant(false)
+    }
   }
 
     //eliminar completadas
@@ -80,11 +104,16 @@ function TasquesProvider({ children }) {
     tasques,
     afegeixTasca,
     toggleTasca,
-    eliminaTasca,
+    eliminaTascaApi,
     marcaCompletades,
     netejaFetes,
-    llegeixTasques,
     reiniciaTasques,
+    recarregaTasques,
+    carregant,
+    error,
+    enviant,
+    errorAccio,
+    eliminaTasca
   }
 
   return (

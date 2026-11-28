@@ -6,10 +6,23 @@ import Boto from '../components/Boto.jsx';
 function PaginaTasca(){
     const { id } = useParams()
     const navigate = useNavigate()
-    const { tasques, toggleTasca, eliminaTasca } = useTasques()
+    const { tasques, recarregaTasques, error, carregant, toggleTasca, eliminaTascaApi } = useTasques()
 
+    if (carregant) {
+    return <p>Carregant tasques...</p>
+    }
+    
+    if (error) {
+        return (
+        <div className='flex flex-col items-center gap-4'>
+            <p className='text-red-700'>{error}</p>
+            <Boto onClick={recarregaTasques}>Torna a provar</Boto>
+        </div>
+        )
+    }
     const tasca = tasques.find((candidata) => candidata.id === id)
 
+    
     if (!tasca) {
         return (
         <Targeta titol="Tasca no trobada">
@@ -20,7 +33,7 @@ function PaginaTasca(){
     }
 
     function elimina() {
-        eliminaTasca(tasca.id)
+        eliminaTascaApi(tasca.id)
         navigate('/tasques', { replace: true })
     }
 
