@@ -744,26 +744,26 @@ Desactiva el botó de desar quan el text no hagi canviat i mostra un missatge **
 
 Marca cada criteri quan el compleixis:
 
-- [ ] Has continuat dins del projecte `hola-mon`; no n'has creat un de nou.
-- [ ] `db.json` existeix i conté un array `tasques`.
-- [ ] `npm run api` engega `json-server` al port `3001`.
-- [ ] Has treballat amb dues terminals.
-- [ ] Les tasques es carreguen amb `GET` des de l'API.
-- [ ] Les tasques ja no es guarden a `localStorage`.
-- [ ] El filtre continua guardat a `localStorage`.
-- [ ] Es comprova `resposta.ok` a totes les peticions.
-- [ ] `POST` envia `Content-Type: application/json` i `JSON.stringify`.
-- [ ] La tasca creada s'afegeix amb l'`id` retornat pel servidor.
-- [ ] `DELETE` elimina la tasca de l'API i de l'estat.
-- [ ] `PATCH` actualitza només els camps necessaris.
-- [ ] El toggle de `feta` i l'edició del text persisteixen.
-- [ ] Els botons es desactiven mentre `enviant` és `true`.
-- [ ] Els errors de càrrega i d'acció es mostren a l'usuari.
-- [ ] El formulari no es buida si la creació falla.
-- [ ] Les llistes continuen tenint `key` estable.
-- [ ] Les rutes `/`, `/tasques`, `/tasques/:id`, `/descobreix` i el 404 funcionen.
-- [ ] `npm run build` funciona.
-- [ ] No hi ha claus ni secrets al codi.
+- [x] Has continuat dins del projecte `hola-mon`; no n'has creat un de nou.
+- [x] `db.json` existeix i conté un array `tasques`.
+- [x] `npm run api` engega `json-server` al port `3001`.
+- [x] Has treballat amb dues terminals.
+- [x] Les tasques es carreguen amb `GET` des de l'API.
+- [x] Les tasques ja no es guarden a `localStorage`.
+- [x] El filtre continua guardat a `localStorage`.
+- [x] Es comprova `resposta.ok` a totes les peticions.
+- [x] `POST` envia `Content-Type: application/json` i `JSON.stringify`.
+- [x] La tasca creada s'afegeix amb l'`id` retornat pel servidor.
+- [x] `DELETE` elimina la tasca de l'API i de l'estat.
+- [x] `PATCH` actualitza només els camps necessaris.
+- [x] El toggle de `feta` i l'edició del text persisteixen.
+- [x] Els botons es desactiven mentre `enviant` és `true`.
+- [x] Els errors de càrrega i d'acció es mostren a l'usuari.
+- [x] El formulari no es buida si la creació falla.
+- [x] Les llistes continuen tenint `key` estable.
+- [x] Les rutes `/`, `/tasques`, `/tasques/:id`, `/descobreix` i el 404 funcionen.
+- [x] `npm run build` funciona.
+- [x] No hi ha claus ni secrets al codi.
 
 ## 6. Continua el projecte
 

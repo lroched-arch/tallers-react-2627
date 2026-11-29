@@ -6,13 +6,8 @@
       "feta": true
     },
     {
-      "id": "2",
-      "text": "Practicar useContext",
-      "feta": false
-    },
-    {
       "id": "3",
-      "text": "Preparar el CRUD amb json-server",
+      "text": "Preparar-me el CRUD amb json-server",
       "feta": false
     }
   ],

@@ -10,7 +10,7 @@ import { Link } from 'react-router';
 
 
 function PaginaTasques(){
-    const {tasques, marcaCompletades,netejaFetes,reiniciaTasques, carregant, error} = useTasques();
+    const {tasques, marcaCompletades,netejaFetes,reiniciaTasques, carregant, error, errorAccio} = useTasques();
 
     const { missatgeTasques, pendents, fetes } = useFiltreTasques()
 
@@ -28,6 +28,7 @@ function PaginaTasques(){
                     <p><strong>Tasques fetes:</strong> {fetes}  | <strong>Tasques pendents:</strong> {pendents}</p>
                     </div>
                     <FiltreTasques />
+                    {errorAccio && <p className='text-red-700'>{errorAccio}</p>}
                     <LlistaTasques />
                     <div className='flex flex-col gap-2'>
                     <Boto variant='primari' disabled={pendents === 0} aria-label="Marca totes com a completades" onClick={marcaCompletades}>Marca totes com a fetes</Boto>

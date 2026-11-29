@@ -2,11 +2,13 @@ import { useTasques } from '../context/TasquesContext.js';
 import Targeta from '../components/Targeta.jsx';
 import { Link, useNavigate, useParams } from 'react-router';
 import Boto from '../components/Boto.jsx';
+import FormulariEdicioTasca from '../components/FormulariEdicioTasca.jsx';
+import { useState } from 'react';
 
 function PaginaTasca(){
     const { id } = useParams()
     const navigate = useNavigate()
-    const { tasques, recarregaTasques, error, carregant, toggleTasca, eliminaTascaApi } = useTasques()
+    const { tasques, recarregaTasques, error, carregant, toggleTasca, eliminaTascaApi, errorAccio, enviant } = useTasques()
 
     if (carregant) {
     return <p>Carregant tasques...</p>
@@ -46,22 +48,19 @@ function PaginaTasca(){
                 <p className={`px-3 py-1 rounded-full text-sm font-bold ${tasca.feta ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}`}>
                 Estat: {tasca.feta ? 'Feta' : 'Pendent'}</p>
 
+                <FormulariEdicioTasca tasca={tasca} />                    
+
+                {errorAccio && <p className='text-red-700'>{errorAccio}</p>}   
+
                 <div className='flex gap-2'>
-                <Boto variant="secundari" onClick={() => toggleTasca(tasca.id)}>
-                    {tasca.feta ? 'Marca com a pendent' : 'Marca com a feta'}
-                </Boto>
-                <Boto variant="perill" onClick={elimina}>
-                    Elimina
-                </Boto>
+                    <Boto variant="secundari" onClick={() => toggleTasca(tasca.id)} disabled={enviant}>   
+                        {tasca.feta ? 'Marca com a pendent' : 'Marca com a feta'}</Boto>
+                    <Boto variant="perill" onClick={elimina} disabled={enviant}>Elimina</Boto>
                 </div>
             </div>
 
-            <Link
-                className='px-4 py-2 rounded-full bg-fuchsia-200 text-fuchsia-950 font-bold border border-fuchsia-900 hover:bg-fuchsia-300 transition-colors focus-visible:ring-2'
-                to="/tasques"
-            >
-                Torna a les tasques
-            </Link>
+            <Link className='px-4 py-2 rounded-full bg-fuchsia-200 text-fuchsia-950 font-bold border border-fuchsia-900 hover:bg-fuchsia-300 transition-colors focus-visible:ring-2'
+                to="/tasques">Torna a les tasques</Link>
         </div>
     )
 }

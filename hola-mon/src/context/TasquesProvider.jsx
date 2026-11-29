@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { TasquesContext } from "./TasquesContext";
-import { obteTasques, creaTasca, eliminaTasca as eliminaTascaApi } from "../api/tasques";
+import { obteTasques, creaTasca, eliminaTasca as eliminaTascaApi,actualitzaTasca} from "../api/tasques";
 
 function TasquesProvider({ children }) {
   const [tasques, setTasques] = useState([])
@@ -66,12 +66,24 @@ function TasquesProvider({ children }) {
     setRecarregar((anterior) => anterior + 1)   
   }
 
-  function toggleTasca(id) {
-    setTasques((anteriors) =>
-      anteriors.map((tasca) =>
-        tasca.id === id ? { ...tasca, feta: !tasca.feta } : tasca,
-      ),
-    )
+  async function toggleTasca(id) {
+    const tasca = tasques.find((t) => t.id === id)
+    setEnviant(true)
+    setErrorAccio('')
+    
+    try{
+      const actualitzada = await actualitzaTasca(id, { feta: !tasca.feta })
+      setTasques((anteriors) =>
+        anteriors.map((t) => (t.id === id ? actualitzada : t))
+      )
+      return true
+    }catch(err) {
+      setErrorAccio(err.message)
+      return false
+    } finally {
+      setEnviant(false)
+    }
+    
   }
 
   async function eliminaTasca(id) {
@@ -79,7 +91,7 @@ function TasquesProvider({ children }) {
     setErrorAccio('')
 
     try {
-      await eliminaTascaApi(id)        // 📬 ← ESTO es lo que falta: borrarla del servidor
+      await eliminaTascaApi(id)        
       setTasques((anteriors) => anteriors.filter((tasca) => tasca.id !== id))
       return true
     } catch (err) {
@@ -89,6 +101,25 @@ function TasquesProvider({ children }) {
       setEnviant(false)
     }
   }
+
+  async function editaTasca(id, text) {
+        setEnviant(true)
+        setErrorAccio('')
+        
+        try{
+          const actualitzada = await actualitzaTasca(id, { text })
+          setTasques((anteriors) =>
+            anteriors.map((t) => (t.id === id ? actualitzada : t))
+          )
+          return true
+        }catch(err) {
+          setErrorAccio(err.message)
+          return false
+        } finally {
+          setEnviant(false)
+        }
+        
+      }
 
     //eliminar completadas
   function netejaFetes(){
@@ -113,7 +144,8 @@ function TasquesProvider({ children }) {
     error,
     enviant,
     errorAccio,
-    eliminaTasca
+    eliminaTasca,
+    editaTasca 
   }
 
   return (

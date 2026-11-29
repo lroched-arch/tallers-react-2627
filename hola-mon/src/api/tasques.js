@@ -41,3 +41,19 @@ export async function eliminaTasca(id) {
     throw new Error(`No s'ha pogut eliminar la tasca (${resposta.status}).`)
   }
 }
+
+export async function actualitzaTasca(id, canvis) {
+  const resposta = await fetch(`${URL_TASQUES}/${id}`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(canvis),
+  })
+
+  if (!resposta.ok) {
+    throw new Error(`No s'ha pogut actualitzar la tasca (${resposta.status}).`)
+  }
+
+  return resposta.json()
+}
